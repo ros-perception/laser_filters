@@ -193,5 +193,4 @@ The ``examples`` directory has a configuration and a launch file for most filter
 * ``LaserScanPolygonFilter`` and ``StaticLaserScanPolygonFilter`` never receive the polygons of ``footprint_topic``
   (`#231 <https://github.com/ros-perception/laser_filters/issues/231>`_). Set the ``polygon`` parameter instead.
 * ``speckle_filter_example.launch`` and ``speckle_filter_example.yaml`` are ROS 1 files: they don't work. See :doc:`filters` for a speckle configuration.
-* ``scan_to_cloud_filter_chain`` warns ``No HW_ID was set`` at startup (`#233 <https://github.com/ros-perception/laser_filters/issues/233>`_).
 * Nodes with a ``LaserArrayFilter`` sometimes crash when they stop, after ``SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap!``.
