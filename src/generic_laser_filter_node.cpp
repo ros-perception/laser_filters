@@ -31,6 +31,7 @@
 #include <sensor_msgs/msg/laser_scan.hpp>
 
 // TF
+#include <tf2_ros/create_timer_ros.hpp>
 #include <tf2_ros/transform_listener.hpp>
 #include <tf2_ros/message_filter.hpp>
 
@@ -51,8 +52,8 @@ protected:
   rclcpp::Node::SharedPtr nh_;
 
   // Components for tf::MessageFilter
-  TransformListener tf_;
   tf2_ros::Buffer buffer_;
+  TransformListener tf_;
 
   message_filters::Subscriber<sensor_msgs::msg::LaserScan> scan_sub_;
   tf2_ros::MessageFilter<sensor_msgs::msg::LaserScan> tf_filter_;
@@ -75,12 +76,16 @@ public:
   // Constructor
   GenericLaserScanFilterNode(rclcpp::Node::SharedPtr nh)
       : nh_(nh),
-        tf_(buffer_),
         buffer_(nh_->get_clock()),
+        tf_(buffer_),
         scan_sub_(nh_, "scan", rclcpp::SensorDataQoS()),
         tf_filter_(scan_sub_, buffer_, "base_link", 50, *nh_),
         filter_chain_("sensor_msgs::msg::LaserScan")
   {
+    buffer_.setCreateTimerInterface(
+      std::make_shared<tf2_ros::CreateTimerROS>(
+        nh_->get_node_base_interface(), nh_->get_node_timers_interface()));
+
     // Configure filter chain
     filter_chain_.configure("", nh_->get_node_logging_interface(), nh_->get_node_parameters_interface());
 

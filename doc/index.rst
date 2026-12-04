@@ -59,7 +59,7 @@ It is also the component ``ScanToScanFilterChain``.
    * - ``tf_message_filter_target_frame``
      - string
      - ``""``
-     - If set, each scan waits until tf2 can transform it to this frame. See :ref:`Known issues`.
+     - If set, each scan waits until tf2 can transform it to this frame.
    * - ``tf_message_filter_tolerance``
      - double
      - ``0.03``
@@ -140,7 +140,7 @@ Beams that are NaN, or out of ``range_min`` and ``range_max``, are not in the cl
 
 Both nodes publish a heartbeat on ``/diagnostics``.
 
-``generic_laser_filter_node`` is deprecated: use ``scan_to_scan_filter_chain``. See :ref:`Known issues`.
+``generic_laser_filter_node`` is deprecated: use ``scan_to_scan_filter_chain``.
 
 2. Configuring a filter chain
 -----------------------------
@@ -182,9 +182,6 @@ The ``examples`` directory has a configuration and a launch file for most filter
 3. Known issues
 ---------------
 
-* ``scan_to_scan_filter_chain`` with ``tf_message_filter_target_frame`` set, and ``generic_laser_filter_node`` always,
-  abort with the first scan: ``timer interface not set before call to waitForTransform``
-  (`#256 <https://github.com/ros-perception/laser_filters/issues/256>`_).
 * Parameters that are not set are 0, ``false`` or empty, instead of the default of the filter, and the filters don't report missing parameters
   (`#172 <https://github.com/ros-perception/laser_filters/issues/172>`_).
   ``LaserScanRangeFilter`` without ``upper_threshold`` replaces every range with 0, and ``LaserScanBinningFilter`` without ``num_bins`` aborts.
