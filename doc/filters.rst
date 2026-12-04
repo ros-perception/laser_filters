@@ -194,7 +194,7 @@ Removes beams by index, with a list of indices for each ``frame_id``, for exampl
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Resamples a 360 degree scan into ``num_bins`` beams. Bins without a beam are NaN.
-The scan must have intensities (see :ref:`Known issues`). Example: ``bin_filter_example.yaml``.
+Example: ``bin_filter_example.yaml``.
 
 .. list-table::
    :header-rows: 1
