@@ -79,7 +79,7 @@ ScanToScanFilterChain::ScanToScanFilterChain(
     tf_filter_->setTargetFrame(tf_message_filter_target_frame_);
     tf_filter_->setTolerance(std::chrono::duration<double>(tf_filter_tolerance_));
 
-    // Setup tf::MessageFilter generates callback
+    // Setup tf2_ros::MessageFilter generates callback
     tf_filter_->registerCallback(
       std::bind(
         &ScanToScanFilterChain::callback, this,
