@@ -65,7 +65,6 @@ Save this as ``my_filters.yaml``:
    - 2.0
 
 The beams at 0.05 m and 15 m are NaN.
-Set the replacement values and both thresholds: today their defaults are 0 (see :ref:`Known issues`).
 
 3. Add a box around the robot
 -----------------------------
