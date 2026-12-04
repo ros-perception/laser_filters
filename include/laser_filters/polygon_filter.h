@@ -261,6 +261,9 @@ public:
     polygon_pub_ = create_publisher<geometry_msgs::msg::PolygonStamped>("polygon", rclcpp::QoS(1).transient_local().keep_last(1));
     is_polygon_published_ = false;
 
+    // Nothing else spins this node: spin it from update() to receive the footprints.
+    footprint_executor_.add_node(get_node_base_interface());
+
     return true;
   }
 
@@ -278,6 +281,13 @@ public:
   virtual bool update(const sensor_msgs::msg::LaserScan& input_scan, sensor_msgs::msg::LaserScan& output_scan) { return false; }
 
 protected:
+  // Process the footprints received since the last scan.
+  void spinFootprint()
+  {
+    footprint_executor_.spin_some(std::chrono::nanoseconds(0));
+  }
+
+  rclcpp::executors::SingleThreadedExecutor footprint_executor_;
   rclcpp::Publisher<geometry_msgs::msg::PolygonStamped>::SharedPtr polygon_pub_;
   rclcpp::Subscription<geometry_msgs::msg::Polygon>::SharedPtr footprint_sub_;
   std::recursive_mutex own_mutex_;
@@ -371,6 +381,7 @@ public:
   {
     auto start = std::chrono::high_resolution_clock::now();
 
+    spinFootprint();
     std::lock_guard<std::recursive_mutex> lock(own_mutex_);
 
     publishPolygon();
@@ -487,6 +498,7 @@ public:
 
   bool update(const sensor_msgs::msg::LaserScan& input_scan, sensor_msgs::msg::LaserScan& output_scan) override
   {
+    spinFootprint();
     std::lock_guard<std::recursive_mutex> lock(own_mutex_);
     publishPolygon();
 
