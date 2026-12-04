@@ -350,7 +350,7 @@ If ``neighbors`` or ``remove_shadow_start_point`` are not set, the filter logs a
 ``laser_filters/LaserScanSpeckleFilter``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Removes isolated points, closer than ``max_range``, that don't have enough neighbors.
+Removes isolated points, closer than ``max_range``, that don't have enough neighbors. Example: ``speckle_filter_example.yaml``.
 
 .. list-table::
    :header-rows: 1
@@ -377,21 +377,6 @@ Removes isolated points, closer than ``max_range``, that don't have enough neigh
      - int
      - none
      - See ``filter_type``.
-
-The shipped speckle example is for ROS 1 (see :ref:`Known issues`). This configuration works:
-
-.. code-block:: yaml
-
-   scan_to_scan_filter_chain:
-     ros__parameters:
-       filter1:
-         name: speckle_filter
-         type: laser_filters/LaserScanSpeckleFilter
-         params:
-           filter_type: 0
-           max_range: 2.0
-           max_range_difference: 0.1
-           filter_window: 2
 
 ``laser_filters/ScanBlobFilter``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
