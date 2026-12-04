@@ -72,7 +72,15 @@ public:
 
     // Set up filtered_scan.
     filtered_scan.ranges.assign(num_bins_, std::numeric_limits<float>::quiet_NaN());
-    filtered_scan.intensities.assign(num_bins_, std::numeric_limits<float>::quiet_NaN());
+    const bool has_intensities = input_scan.intensities.size() == input_scan.ranges.size();
+    if (has_intensities)
+    {
+      filtered_scan.intensities.assign(num_bins_, std::numeric_limits<float>::quiet_NaN());
+    }
+    else
+    {
+      filtered_scan.intensities.clear();
+    }
     filtered_scan.angle_increment = 2.0 * M_PI / static_cast<float>(num_bins_);
 
     // Convert to positive angles.
@@ -101,7 +109,10 @@ public:
 
       // Copy the range and intensity values.
       filtered_scan.ranges[bin_index] = input_scan.ranges[i];
-      filtered_scan.intensities[bin_index] = input_scan.intensities[i];
+      if (has_intensities)
+      {
+        filtered_scan.intensities[bin_index] = input_scan.intensities[i];
+      }
 
       i++;
     }
