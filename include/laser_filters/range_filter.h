@@ -61,20 +61,19 @@ public:
     getParam("use_message_range_limits", use_message_range_limits_);
 
     // work around the not implemented getParam(std::string name, float& value) method
-    double temp_replacement_value = std::numeric_limits<double>::quiet_NaN();
-    getParam("lower_replacement_value", temp_replacement_value);
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    double temp_replacement_value = nan;
+    getParam("lower_replacement_value", temp_replacement_value, true, nan);
     lower_replacement_value_ = static_cast<float>(temp_replacement_value);
 
-    // work around the not implemented getParam(std::string name, float& value) method
-    temp_replacement_value = std::numeric_limits<double>::quiet_NaN();
-    getParam("upper_replacement_value", temp_replacement_value);
+    temp_replacement_value = nan;
+    getParam("upper_replacement_value", temp_replacement_value, true, nan);
     upper_replacement_value_ = static_cast<float>(temp_replacement_value);
-
 
     lower_threshold_ = 0.0;
     upper_threshold_ = 100000.0;
-    getParam("lower_threshold", lower_threshold_);
-    getParam("upper_threshold", upper_threshold_) ;
+    getParam("lower_threshold", lower_threshold_, true, lower_threshold_);
+    getParam("upper_threshold", upper_threshold_, true, upper_threshold_);
     return true;
   }
 

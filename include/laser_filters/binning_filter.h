@@ -55,8 +55,14 @@ public:
 
   bool configure()
   {
-    num_bins_ = 360;
-    getParam("num_bins", num_bins_);
+    int num_bins = 360;
+    getParam("num_bins", num_bins, true, num_bins);
+    if (num_bins <= 0)
+    {
+      RCLCPP_ERROR(logging_interface_->get_logger(), "num_bins must be greater than 0, got %d", num_bins);
+      return false;
+    }
+    num_bins_ = static_cast<uint>(num_bins);
 
     return true;
   }
