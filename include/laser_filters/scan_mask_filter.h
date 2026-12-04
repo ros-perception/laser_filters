@@ -110,7 +110,7 @@ public:
     for (std::vector<size_t>::const_iterator it = mask.begin();
         it != mask.end(); ++it)
     {
-      if (*it > len) continue;
+      if (*it >= len) continue;
       data_out.ranges[*it] = std::numeric_limits<float>::quiet_NaN();
     }
 
