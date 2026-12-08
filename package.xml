@@ -9,7 +9,9 @@
   <author>Tully Foote</author>
   <license>BSD</license>
 
-  <url>http://ros.org/wiki/laser_filters</url>
+  <url type="website">https://docs.ros.org/en/rolling/p/laser_filters/</url>
+  <url type="repository">https://github.com/ros-perception/laser_filters</url>
+  <url type="bugtracker">https://github.com/ros-perception/laser_filters/issues</url>
 
   <build_depend>ament_cmake_auto</build_depend>
 
