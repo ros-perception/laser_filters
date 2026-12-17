@@ -163,8 +163,11 @@ public:
               lower_threshold_ = parameter.as_double();
           else if(parameter.get_name() == param_prefix_ + "upper_threshold" && parameter.get_type() == rclcpp::ParameterType::PARAMETER_DOUBLE)
               upper_threshold_ = parameter.as_double();
-          else if(parameter.get_name() == param_prefix_ + "disp_hist" && parameter.get_type() == rclcpp::ParameterType::PARAMETER_INTEGER)
+          else if(parameter.get_name() == param_prefix_ + "disp_histogram" && parameter.get_type() == rclcpp::ParameterType::PARAMETER_INTEGER)
+          {
               disp_hist_ = parameter.as_int();
+              disp_hist_enabled_ = (disp_hist_ != 0);
+          }
           else if(parameter.get_name() == param_prefix_ + "invert" && parameter.get_type() == rclcpp::ParameterType::PARAMETER_BOOL)
               invert_ = parameter.as_bool();
           else if(parameter.get_name() == param_prefix_ + "filter_override_range" && parameter.get_type() == rclcpp::ParameterType::PARAMETER_BOOL)
