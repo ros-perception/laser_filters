@@ -40,6 +40,8 @@
 #ifndef SPECKLE_FILTER_H
 #define SPECKLE_FILTER_H
 
+#include <cmath>
+
 #include <filters/filter_base.hpp>
 #include <sensor_msgs/msg/laser_scan.hpp>
 

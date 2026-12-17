@@ -1,3 +1,5 @@
+#include <cmath>
+
 #include <gtest/gtest.h>
 #include <rclcpp/rclcpp.hpp>
 #include <laser_filters/speckle_filter.h>
