@@ -27,6 +27,8 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include <cmath>
+
 #include <gtest/gtest.h>
 #include <filters/filter_chain.hpp>
 #include <rclcpp/rclcpp.hpp>
