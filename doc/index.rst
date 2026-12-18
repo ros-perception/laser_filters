@@ -188,7 +188,6 @@ The ``examples`` directory has a configuration and a launch file for most filter
 * Parameters that are not set are 0, ``false`` or empty, instead of the default of the filter, and the filters don't report missing parameters
   (`#172 <https://github.com/ros-perception/laser_filters/issues/172>`_).
   ``LaserScanRangeFilter`` without ``upper_threshold`` replaces every range with 0, and ``LaserScanBinningFilter`` without ``num_bins`` aborts.
-* ``LaserScanBinningFilter`` aborts with scans without intensities.
 * ``LaserScanMaskFilter`` aborts if a masked index is equal to the number of beams of the scan.
 * ``LaserScanPolygonFilter`` and ``StaticLaserScanPolygonFilter`` never receive the polygons of ``footprint_topic``
   (`#231 <https://github.com/ros-perception/laser_filters/issues/231>`_). Set the ``polygon`` parameter instead.
