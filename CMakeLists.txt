@@ -45,7 +45,7 @@ ament_auto_add_executable(generic_laser_filter_node src/generic_laser_filter_nod
 ##############################################################################
 
 pluginlib_export_plugin_description_file(filters laser_filters_plugins.xml)
-ament_auto_package(INSTALL_TO_SHARE examples test)
+ament_auto_package(INSTALL_TO_SHARE examples)
 
 ##############################################################################
 # Test

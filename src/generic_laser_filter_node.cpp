@@ -37,8 +37,6 @@
 typedef tf2::TransformException TransformException;
 typedef tf2_ros::TransformListener TransformListener;
 
-#define NO_TIMER
-
 #include "message_filters/subscriber.hpp"
 #include "filters/filter_chain.hpp"
 
@@ -47,10 +45,10 @@ using namespace std::chrono_literals;
 class GenericLaserScanFilterNode
 {
 protected:
-  // Our NodeHandle
+  // Our node
   rclcpp::Node::SharedPtr nh_;
 
-  // Components for tf::MessageFilter
+  // Components for tf2_ros::MessageFilter
   TransformListener tf_;
   tf2_ros::Buffer buffer_;
 
@@ -84,7 +82,7 @@ public:
     // Configure filter chain
     filter_chain_.configure("", nh_->get_node_logging_interface(), nh_->get_node_parameters_interface());
 
-    // Setup tf::MessageFilter for input
+    // Setup tf2_ros::MessageFilter for input
     tf_filter_.registerCallback(std::bind(&GenericLaserScanFilterNode::callback, this, std::placeholders::_1));
     tf_filter_.setTolerance(0.03s);
 

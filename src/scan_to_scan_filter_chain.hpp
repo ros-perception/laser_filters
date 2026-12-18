@@ -45,7 +45,7 @@
 class ScanToScanFilterChain : public rclcpp::Node
 {
 protected:
-  // Components for tf::MessageFilter
+  // Components for tf2_ros::MessageFilter
   std::shared_ptr<tf2_ros::TransformListener> tf_;
   tf2_ros::Buffer buffer_;
 

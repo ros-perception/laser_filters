@@ -14,7 +14,6 @@ import launch.substitutions
 import launch_testing
 import launch_ros.actions
 import os
-from ament_index_python.packages import get_package_share_directory
 import pytest
 import rclpy
 from rclpy.node import Node
@@ -23,7 +22,7 @@ from sensor_msgs.msg import LaserScan
 
 @pytest.mark.launch_test
 def generate_test_description():
-    config = os.path.join(get_package_share_directory("laser_filters"), "test", "test_speckle_filter.yaml")
+    config = os.path.join(os.path.dirname(__file__), "test_speckle_filter.yaml")
 
     dist_node = launch_ros.actions.Node(
         package="laser_filters",
