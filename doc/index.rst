@@ -189,7 +189,6 @@ The ``examples`` directory has a configuration and a launch file for most filter
   (`#172 <https://github.com/ros-perception/laser_filters/issues/172>`_).
   ``LaserScanRangeFilter`` without ``upper_threshold`` replaces every range with 0, and ``LaserScanBinningFilter`` without ``num_bins`` aborts.
 * ``LaserScanBinningFilter`` aborts with scans without intensities.
-* ``LaserScanMaskFilter`` aborts if a masked index is equal to the number of beams of the scan.
 * ``LaserScanPolygonFilter`` and ``StaticLaserScanPolygonFilter`` never receive the polygons of ``footprint_topic``
   (`#231 <https://github.com/ros-perception/laser_filters/issues/231>`_). Set the ``polygon`` parameter instead.
 * ``speckle_filter_example.launch`` and ``speckle_filter_example.yaml`` are ROS 1 files: they don't work. See :doc:`filters` for a speckle configuration.
