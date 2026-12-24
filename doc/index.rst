@@ -187,7 +187,6 @@ The ``examples`` directory has a configuration and a launch file for most filter
   (`#256 <https://github.com/ros-perception/laser_filters/issues/256>`_).
 * Parameters that are not set are 0, ``false`` or empty, instead of the default of the filter, and the filters don't report missing parameters
   (`#172 <https://github.com/ros-perception/laser_filters/issues/172>`_).
-  ``LaserScanRangeFilter`` without ``upper_threshold`` replaces every range with 0, and ``LaserScanBinningFilter`` without ``num_bins`` aborts.
 * ``LaserScanBinningFilter`` aborts with scans without intensities.
 * ``speckle_filter_example.launch`` and ``speckle_filter_example.yaml`` are ROS 1 files: they don't work. See :doc:`filters` for a speckle configuration.
 * ``scan_to_cloud_filter_chain`` warns ``No HW_ID was set`` at startup (`#233 <https://github.com/ros-perception/laser_filters/issues/233>`_).

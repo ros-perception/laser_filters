@@ -34,20 +34,20 @@ Replaces the ranges at or below ``lower_threshold``, and at or above ``upper_thr
      - Ranges at or below it are replaced with ``lower_replacement_value``.
    * - ``upper_threshold``
      - double
-     - ``0.0``
-     - Ranges at or above it are replaced with ``upper_replacement_value``. Always set it: with 0, every range is replaced (see :ref:`Known issues`).
+     - ``100000.0``
+     - Ranges at or above it are replaced with ``upper_replacement_value``.
    * - ``use_message_range_limits``
      - bool
      - ``false``
      - Use the ``range_min`` and ``range_max`` of each scan as the thresholds.
    * - ``lower_replacement_value``
      - double
-     - ``0.0``
-     - Use ``.nan`` in YAML to remove the beams, and ``-.inf`` for minus infinity.
+     - NaN
+     - NaN removes the beams. Use ``-.inf`` in YAML for minus infinity.
    * - ``upper_replacement_value``
      - double
-     - ``0.0``
-     - Use ``.nan`` in YAML to remove the beams, and ``.inf`` for infinity.
+     - NaN
+     - NaN removes the beams. Use ``.inf`` in YAML for infinity.
 
 ``laser_filters/LaserScanIntensityFilter``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -206,8 +206,8 @@ The scan must have intensities (see :ref:`Known issues`). Example: ``bin_filter_
      - Description
    * - ``num_bins``
      - int
-     - none
-     - 360 for one bin per degree. If not set, the filter aborts (see :ref:`Known issues`).
+     - ``360``
+     - The number of bins: 360 is one bin per degree.
 
 Geometry
 --------
