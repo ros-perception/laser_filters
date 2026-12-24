@@ -274,7 +274,7 @@ Removes the points inside a polygon, in the plane of ``polygon_frame``. Example:
    * - ``footprint_topic``
      - string
      - ``base_footprint_exclude``
-     - A ``geometry_msgs/msg/Polygon`` topic to replace the polygon. See :ref:`Known issues`.
+     - A ``geometry_msgs/msg/Polygon`` topic to replace the polygon. A new polygon is used from the next scan.
 
 The filter also publishes the polygon, as a ``geometry_msgs/msg/PolygonStamped``, on ``polygon``.
 If the transform is not available, the scan is dropped.
