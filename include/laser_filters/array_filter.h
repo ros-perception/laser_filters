@@ -32,6 +32,7 @@
 
 #include <map>
 #include <iostream>
+#include <memory>
 #include <mutex>
 #include <sstream>
 
@@ -51,7 +52,7 @@ public:
    * \param averaging_length How many scans to average over.
    */
   LaserArrayFilter()
-      : num_ranges_(0), range_filter_(NULL), intensity_filter_(NULL) {}
+      : num_ranges_(0) {}
 
   ~LaserArrayFilter()
   {
@@ -59,23 +60,14 @@ public:
 
   bool configure()
   {
-    // NOTE : *FilterChain::configure(num_ranges_, ...) method can only be
-    //        called once, as filters::impl::load_chain_config()
-    //        declares and sets parameters as read-only.
-    //        Subsequent configuration or re-declaration raises exception.
     if (!num_ranges_)
       return true;
 
-    // if (range_filter_)
-    //   delete range_filter_;
-    // if (intensity_filter_)
-    //   delete intensity_filter_;
-
-    range_filter_ = new filters::MultiChannelFilterChain<float>("float");
+    range_filter_ = std::make_unique<filters::MultiChannelFilterChain<float>>("float");
     if (!range_filter_->configure(num_ranges_, param_prefix_ + "range_filter_chain", logging_interface_, params_interface_))
       return false;
 
-    intensity_filter_ = new filters::MultiChannelFilterChain<float>("float");
+    intensity_filter_ = std::make_unique<filters::MultiChannelFilterChain<float>>("float");
     if (!intensity_filter_->configure(num_ranges_, param_prefix_ + "intensity_filter_chain", logging_interface_, params_interface_))
       return false;
 
@@ -123,8 +115,8 @@ private:
   std::mutex data_lock;                 /// Protection from multi threaded programs
   sensor_msgs::msg::LaserScan temp_scan_; /** \todo cache only shallow info not full scan */
 
-  filters::MultiChannelFilterChain<float> *range_filter_;
-  filters::MultiChannelFilterChain<float> *intensity_filter_;
+  std::unique_ptr<filters::MultiChannelFilterChain<float>> range_filter_;
+  std::unique_ptr<filters::MultiChannelFilterChain<float>> intensity_filter_;
 };
 
 } // namespace laser_filters
