@@ -52,6 +52,7 @@ ScanToCloudFilterChain::ScanToCloudFilterChain(
 {
   // Heartbeat diagnostics
   diagnostic_updater_.add(heartbeat_diagnostics_);
+  diagnostic_updater_.setHardwareID("laser_filters");
 
   rcl_interfaces::msg::ParameterDescriptor read_only_desc;
   read_only_desc.read_only = true;
