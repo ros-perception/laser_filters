@@ -203,6 +203,36 @@ TEST(ScanToScanFilterChain, ArrayFilter)
   filter_chain_.clear();
 }
 
+TEST(ScanToScanFilterChain, ArrayFilterFreesChainsWhenScanSizeChanges)
+{
+  rclcpp::Node::SharedPtr node =
+      std::make_shared<rclcpp::Node>("array_filter_chain");
+  // Every filter and chain keeps a reference to the logging interface, so its
+  // use count shows whether the replaced ones were freed.
+  auto logging = node->get_node_logging_interface();
+  const auto count_before = logging.use_count();
+  {
+    filters::FilterChain<LaserScan> filter_chain_("sensor_msgs::msg::LaserScan");
+    ASSERT_TRUE(filter_chain_.configure(
+        "", logging, node->get_node_parameters_interface()));
+
+    LaserScan msg_in = gen_msg(node->now());
+    LaserScan msg_out;
+    ASSERT_TRUE(filter_chain_.update(msg_in, msg_out));
+    const auto count_configured = logging.use_count();
+
+    for (size_t size : {11, 10, 9, 10}) {
+      msg_in.ranges.assign(size, 1.0);
+      msg_in.intensities.assign(size, 2.0);
+      ASSERT_TRUE(filter_chain_.update(msg_in, msg_out));
+      EXPECT_EQ(msg_out.ranges, msg_in.ranges);
+      EXPECT_EQ(msg_out.intensities, msg_in.intensities);
+      EXPECT_EQ(logging.use_count(), count_configured);
+    }
+  }
+  EXPECT_EQ(logging.use_count(), count_before);
+}
+
 TEST(ScanToScanFilterChain, MaskFilter)
 {
   LaserScan msg_in, msg_out, expected_msg;
