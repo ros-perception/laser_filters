@@ -41,6 +41,8 @@
 #define SPECKLE_FILTER_H
 
 #include <cmath>
+#include <memory>
+#include <mutex>
 
 #include <filters/filter_base.hpp>
 #include <sensor_msgs/msg/laser_scan.hpp>
@@ -57,6 +59,7 @@ enum SpeckleFilterType //Enum to select the filtering method
 class WindowValidator
 {
 public:
+  virtual ~WindowValidator() = default;
   virtual bool checkWindowValid(const sensor_msgs::msg::LaserScan& scan, size_t idx, size_t window, double max_range_difference) = 0;
 };
 
@@ -161,21 +164,12 @@ class RadiusOutlierWindowValidator : public WindowValidator
 class LaserScanSpeckleFilter : public filters::FilterBase<sensor_msgs::msg::LaserScan>
 {
 public:
-  LaserScanSpeckleFilter()
-  {
-    validator_ = 0;
-  }
-
-  ~LaserScanSpeckleFilter()
-  {
-    if (!validator_)
-    {
-      delete validator_;
-    }
-  }
+  LaserScanSpeckleFilter() = default;
+  ~LaserScanSpeckleFilter() = default;
 
   ///////////////////////////////////////////////////////////////
   bool configure(){
+    std::lock_guard<std::mutex> lock(mutex_);
     // get params
     if (!filters::FilterBase<sensor_msgs::msg::LaserScan>::getParam(std::string("filter_type"), filter_type, false))
     {
@@ -197,19 +191,11 @@ public:
 
     switch (filter_type) {
       case laser_filters::SpeckleFilterType::RadiusOutlier:
-        if (validator_)
-        {
-          delete validator_;
-        }
-        validator_ = new laser_filters::RadiusOutlierWindowValidator();
+        validator_ = std::make_unique<laser_filters::RadiusOutlierWindowValidator>();
         break;
 
       case laser_filters::SpeckleFilterType::Distance:
-        if (validator_)
-        {
-          delete validator_;
-        }
-        validator_ = new laser_filters::DistanceWindowValidator();
+        validator_ = std::make_unique<laser_filters::DistanceWindowValidator>();
         break;
 
       default:
@@ -220,6 +206,18 @@ public:
   }
   /////////////////////////////////////////////////////
   bool update(const sensor_msgs::msg::LaserScan& input_scan, sensor_msgs::msg::LaserScan& output_scan){
+    int filter_window;
+    double max_range;
+    double max_range_difference;
+    std::shared_ptr<WindowValidator> validator;
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      filter_window = this->filter_window;
+      max_range = this->max_range;
+      max_range_difference = this->max_range_difference;
+      validator = validator_;
+    }
+
     output_scan = input_scan;
     std::vector<bool> valid_ranges(output_scan.ranges.size(), false);
 
@@ -230,9 +228,15 @@ public:
       return false;
     }
 
+    if (!validator)
+    {
+      RCLCPP_ERROR(logging_interface_->get_logger(), "Error: SpeckleFilter has no validator configured.\n");
+      return false;
+    }
+
     for (size_t idx = 0; idx < output_scan.ranges.size() - filter_window + 1; ++idx)
     {
-      bool window_valid = validator_->checkWindowValid(
+      bool window_valid = validator->checkWindowValid(
             output_scan, idx, filter_window, max_range_difference);
 
       // Actually set the valid ranges (do not set to false if it was already valid or out of range)
@@ -263,6 +267,7 @@ public:
       auto result = rcl_interfaces::msg::SetParametersResult();
       result.successful = true;
 
+      std::lock_guard<std::mutex> lock(mutex_);
       for (auto parameter : parameters)
       {
         if(logging_interface_ != nullptr)
@@ -281,19 +286,11 @@ public:
 
     switch (filter_type) {
       case laser_filters::SpeckleFilterType::RadiusOutlier:
-        if (validator_)
-        {
-          delete validator_;
-        }
-        validator_ = new laser_filters::RadiusOutlierWindowValidator();
+        validator_ = std::make_unique<laser_filters::RadiusOutlierWindowValidator>();
         break;
 
       case laser_filters::SpeckleFilterType::Distance:
-        if (validator_)
-        {
-          delete validator_;
-        }
-        validator_ = new laser_filters::DistanceWindowValidator();
+        validator_ = std::make_unique<laser_filters::DistanceWindowValidator>();
         break;
 
       default:
@@ -308,7 +305,8 @@ public:
 
 
 private:
-  WindowValidator* validator_;
+  std::mutex mutex_;
+  std::shared_ptr<WindowValidator> validator_;
   int filter_type = 0;
   double max_range = 0;
   double max_range_difference = 0;
