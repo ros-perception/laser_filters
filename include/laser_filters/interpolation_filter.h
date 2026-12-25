@@ -63,7 +63,6 @@ public:
   bool update(const sensor_msgs::msg::LaserScan& input_scan, sensor_msgs::msg::LaserScan& filtered_scan)
   {
     double previous_valid_range = input_scan.range_max - .01;
-    double next_valid_range = input_scan.range_max - .01;
     filtered_scan= input_scan;
 
     unsigned int i = 0;
@@ -73,7 +72,8 @@ public:
       if (filtered_scan.ranges[i] <= input_scan.range_min ||
           filtered_scan.ranges[i] >= input_scan.range_max){
 
-        //we need to find the next valid range reading
+        //we need to find the next valid range reading, or repeat the previous one if there is none
+        double next_valid_range = previous_valid_range;
         unsigned int j = i + 1;
         unsigned int start_index = i;
         unsigned int end_index = i;

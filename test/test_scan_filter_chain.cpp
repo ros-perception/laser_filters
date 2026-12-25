@@ -145,6 +145,33 @@ TEST(ScanToScanFilterChain, InterpFilter)
   filter_chain_.clear();
 }
 
+TEST(ScanToScanFilterChain, InterpFilterGapAtEnd)
+{
+  filters::FilterChain<LaserScan> filter_chain_("sensor_msgs::msg::LaserScan");
+
+  rclcpp::Node::SharedPtr node =
+      std::make_shared<rclcpp::Node>("interp_filter_chain");
+  ASSERT_TRUE(filter_chain_.configure(
+      "",
+      node->get_node_logging_interface(),
+      node->get_node_parameters_interface()));
+
+  // No valid reading follows the last gap, so the previous one is repeated. The
+  // 0.6 that followed the first gap must not be used.
+  LaserScan msg_in = gen_msg(node->now());
+  msg_in.ranges = {1.0, 0.1, 0.6, 1.0, 9.0, 9.0};
+  const std::vector<float> expected = {1.0, 0.8, 0.6, 1.0, 1.0, 1.0};
+
+  LaserScan msg_out;
+  EXPECT_TRUE(filter_chain_.update(msg_in, msg_out));
+  ASSERT_EQ(msg_out.ranges.size(), expected.size());
+  for (size_t i = 0; i < expected.size(); i++) {
+    EXPECT_NEAR(msg_out.ranges[i], expected[i], 1e-6);
+  }
+
+  filter_chain_.clear();
+}
+
 TEST(ScanToScanFilterChain, ShadowFilter)
 {
   LaserScan msg_in, msg_out, expected_msg;
