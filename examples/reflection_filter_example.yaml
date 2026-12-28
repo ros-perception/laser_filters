@@ -1,0 +1,26 @@
+scan_to_scan_filter_chain:
+  ros__parameters:
+    filter1:
+      name: reflections
+      type: laser_filters/LaserScanReflectionFilter
+      params:
+        # Echoes above this are never removed. It depends on the lidar, so it has no default:
+        # 6.0 is for an RPLIDAR C1, whose reflections give 2-4 and real things under 1 m 13 or more
+        max_intensity: 6.0
+
+        # Only points nearer than this can be removed (m)
+        max_range: 0.7
+
+        # A weak thing narrower than max_width is a reflection. One at least sure_width wide is always
+        # kept. In between, it is kept once it has been at the same place min_scans scans in a row (m)
+        max_width: 0.03
+        sure_width: 0.08
+        min_scans: 3
+
+        # Optional: with the pose of the lidar in this frame (from tf), a speck that earlier scans also
+        # saw at the same place from elsewhere is kept, like a thin dark chair leg. Leave it empty to
+        # filter with the scans alone
+        fixed_frame: odom
+        # s the earlier scans are kept, and m the lidar must have moved since
+        memory: 5.0
+        min_motion: 0.10
