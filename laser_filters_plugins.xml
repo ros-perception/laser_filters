@@ -108,5 +108,11 @@
         This is a filter that removes points in a laser scan inside of a polygon static relative to robot base.
       </description>
     </class>
+    <class name="laser_filters/LaserScanReflectionFilter" type="laser_filters::LaserScanReflectionFilter"
+      base_class_type="filters::FilterBase&lt;sensor_msgs::msg::LaserScan&gt;">
+      <description>
+        This is a filter that removes reflections near the lidar: points that are near, weak and narrow, all three.
+      </description>
+    </class>
   </library>
 </class_libraries>

@@ -393,6 +393,56 @@ The shipped speckle example is for ROS 1 (see :ref:`Known issues`). This configu
            max_range_difference: 0.1
            filter_window: 2
 
+``laser_filters/LaserScanReflectionFilter``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Removes the reflections near the lidar: points that are near, weak and narrow, all three.
+With a chain of the other filters, a beam is removed as soon as one of them removes it, so they can't ask for the three together.
+
+If ``fixed_frame`` is set, a point that earlier scans also saw at the same place, from somewhere else, is kept: a thin dark chair leg stays where it is when the robot moves, a reflection travels with it.
+This only keeps more points, it never removes more. Without a transform, the filter goes on with the scans alone. Example: ``reflection_filter_example.yaml``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 10 15 45
+
+   * - Parameter
+     - Type
+     - Default
+     - Description
+   * - ``max_intensity``
+     - double
+     - none, must be set
+     - Echoes above it are never removed. It depends on the lidar. A scan without intensities is not filtered.
+   * - ``max_range``
+     - double
+     - ``0.7``
+     - Nothing farther away is removed, in meters.
+   * - ``max_width``
+     - double
+     - ``0.03``
+     - A weak object narrower than it is a reflection, in meters.
+   * - ``sure_width``
+     - double
+     - ``0.08``
+     - A weak object at least this wide is always kept, in meters.
+   * - ``min_scans``
+     - int
+     - ``3``
+     - An object between both widths is kept once it has been at the same place for this many scans in a row.
+   * - ``fixed_frame``
+     - string
+     - empty
+     - A frame that doesn't move with the robot, like ``odom``. If empty, only the scans are used.
+   * - ``memory``
+     - double
+     - ``5.0``
+     - With ``fixed_frame``: how long the earlier scans are kept, in seconds.
+   * - ``min_motion``
+     - double
+     - ``0.10``
+     - With ``fixed_frame``: how far the lidar must have moved since an earlier scan to use it, in meters.
+
 ``laser_filters/ScanBlobFilter``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
